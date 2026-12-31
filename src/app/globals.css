@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --background: #0A0A0B;
+  --surface: #111214;
+  --surface-hover: #17191B;
+  --text-primary: #F3F3F0;
+  --text-secondary: #929292;
+  --accent: #91B5A5;
+  --accent-text: #91B5A5;
+  --border: rgba(255, 255, 255, 0.10);
+  --noise-dot: rgba(255, 255, 255, 0.035);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --intro-bg: #000000;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --background: #faf9f7;
+  --surface: #f2f0ec;
+  --surface-hover: #e8e5df;
+  --text-primary: #141413;
+  --text-secondary: #5a5955;
+  --accent: #91B5A5;
+  --accent-text: #396b58;
+  --border: rgba(20, 20, 19, 0.12);
+  --noise-dot: rgba(20, 20, 19, 0.04);
+  --grid-line: rgba(20, 20, 19, 0.05);
+  --intro-bg: #faf9f7;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-border: var(--border);
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  background-color: var(--background);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Accessible accent text contrast in light theme */
+[data-theme="light"] .text-accent {
+  color: var(--accent-text);
+}
+
+[data-theme="light"] .hover\:text-accent:hover {
+  color: var(--accent-text);
+}
+
+/* Subtle editorial noise / grain overlay */
+.bg-noise {
+  background-image: radial-gradient(var(--noise-dot) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Subtle architectural grid for project placeholders */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Custom selection styling */
+::selection {
+  background-color: rgba(145, 181, 165, 0.30);
+  color: var(--text-primary);
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
